@@ -1,0 +1,96 @@
+.example-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.example-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+.example-card img {
+    height: 220px;
+    object-fit: contain;
+    padding: 12px;
+    background-color: #f8f9fa;
+}
+
+mat-card-header {
+    padding: 8px 12px;
+    display: block;
+    overflow: hidden;
+}
+
+
+mat-card-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    margin: 0;
+    max-width: 100%;
+}
+
+
+mat-card-content {
+    flex-grow: 0;
+}
+
+
+mat-card-content p {
+    font-size: 14px;
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 6px;
+}
+
+
+mat-card-content h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0d6efd;
+    text-transform: capitalize;
+    margin: 4px 0;
+}
+
+
+mat-card-content h4 {
+    font-size: 13px;
+    color: #198754;
+    margin: 0;
+}
+
+
+mat-card-actions {
+    border-top: 1px solid #dee2e6;
+    padding-top: 8px;
+}
+
+
+mat-card-actions h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #dc3545;
+    margin: 0;
+}
+
+
+mat-card-actions h3 {
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #ffc107;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin: 0;
+}
