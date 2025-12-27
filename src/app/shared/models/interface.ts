@@ -12,3 +12,17 @@ export interface IProduct {
     image: string;
     rating: IRating;
 }
+
+export interface Itodo{
+    todoitem:string;
+    todoid:string;
+}
+
+
+export interface Istudent{
+    fname:string;
+    lname:string;
+    email:string;
+    contact:number;
+    id:string;
+}

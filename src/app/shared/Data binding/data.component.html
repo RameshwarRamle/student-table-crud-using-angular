@@ -1,0 +1,188 @@
+<!-- <div class="container my-4">
+    <div class="row">
+        <div class="col-12">
+            <p class="bg-info text-warning text-center">
+                The produt_name is {{product_name}} and id is {{product_id}}
+            </p>
+
+
+            <div class="form-group">
+                <input [value]="product_name" type="text" class="form-control mb-2">
+                <input value={{product_id}} type="text" class="form-control">
+            </div>
+
+                <button [disabled]="!isFormValid" class="btn btn-primary mb-3">
+                    Add product
+                </button>
+
+
+
+            <div class="form-group">
+                <input (keyup)="onsearch($event)" type="text" class="form-control">
+            </div>
+
+            <button class="btn btn-primary mb-3">
+                add product1
+            </button>
+
+
+
+            <div class="form-group">
+                <input type="text" class="form-control" #product>
+            </div>
+
+            <button (click)="onsearch1(product)" class="btn btn-primary mb-3">
+                add product2
+            </button>
+
+            <p *ngIf="searchvalue" [innerHTML]="searchvalue" class="alert alert-warning">
+            </p>
+
+
+
+            <div class="form-group">
+                <input type="text" class="form-control" #product1>
+            </div>
+
+            <button (click)="onfind(product1)" class="btn btn-primary mb-3">
+                Submit
+            </button>
+
+            <p *ngIf="findvalue" [innerHTML]="findvalue" class="alert alert-success"></p>
+
+        </div>
+    </div>
+</div> -->
+
+
+
+<!-- TODO CRUD -->
+
+<h1 class="bg-info text-warning my-5 text-center">TODO CRUD</h1>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card p-2">
+                <div class="form-group">
+                    <label for=""><strong>Todo Item</strong></label>
+                    <input type="text" class="form-control" #todoitem>
+                </div>
+
+                <div class="form-group">
+                    <button *ngIf="!isineditmode" (click)="onsubmit()"
+                        class="btn btn-outline-primary btn-sm btn-block">Add Todo</button>
+                    <button *ngIf="isineditmode" (click)="onUpdate()"
+                        class="btn btn-outline-primary btn-sm btn-block">Update Todo</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 bg-info">
+                <ul class="list-group" *ngIf="todoarr.length > 0; else notodo">
+                    <li *ngFor="let todo of todoarr" trackby:trackById
+                        class=" list-group-item d-flex justify-content-between mb-3 align-items-center">
+                        <strong>{{todo.todoitem}}</strong>
+
+                        <div>
+                            <button (click)="onEdit(todo)" mat-mini-fab color="primary" class="mr-3">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+
+                            <button (click)="onRemove(todo.todoid)" mat-mini-fab color="warn">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+
+                <ng-template #notodo>
+                    <p class="alert alert-warning">
+                        No Todos Available!!!
+                    </p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- TODO CRUD -->
+
+<h1 class="bg-info text-warning my-5 text-center">STUDENTS TABLE CRUD</h1>
+
+<div class="containe">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card p-3">
+                <h1 class="text-center bg-warning">Student Form</h1>
+                <div class="form-group">
+                    <label for="fname">First Name</label>
+                    <input type="text" class="form-control" #fname>
+                </div>
+
+                <div class="form-group">
+                    <label for="lname">Last Name</label>
+                    <input type="text" class="form-control" #lname>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="text" class="form-control" #email>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact">Contact</label>
+                    <input type="text" class="form-control" #contact>
+                </div>
+
+                <div class="form-group">
+                    <button *ngIf="!isineditmode" (click)="onSubmitstudent()"
+                        class="btn btn-outline-primary btn-block bt-sm">Add Student</button>
+                    <button *ngIf="isineditmode" (click)="onUpdatestudent()"
+                        class="btn btn-outline-primary btn-block bt-sm">Update Student</button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-7">
+            <div class="card p-3 bg-warning">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sr No</th>
+                            <th>FullName</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Edit</th>
+                            <th>Remove</th>+
+                        </tr>
+                    </thead>
+
+                    <tbody *ngIf="stdarr.length > 0 ; else nostudent">
+                        <tr *ngFor="let std of stdarr; let i = index">
+                            <td>{{i+1}}</td>
+                            <td>{{std.fname}} {{std.lname}}</td>
+                            <td>{{std.email}}</td>
+                            <td>{{std.contact}}</td>
+                            <td><button (click)="onEditstudent(std)" mat-mini-fab
+                                    color="primary"><mat-icon>edit</mat-icon></button></td>
+                            <td><button (click)="onRemovestudent(std.id)" mat-mini-fab
+                                    color="warn"><mat-icon>delete</mat-icon></button></td>
+                        </tr>
+                    </tbody>
+
+                    <ng-template #nostudent>
+                        <p class="alert alert-warning mt-4">
+                            No Students Available!!!
+                        </p>
+                    </ng-template>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
